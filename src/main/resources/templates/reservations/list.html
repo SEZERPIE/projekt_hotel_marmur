@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Rezerwacje | Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<h2>Rezerwacje</h2>
+<p><a th:href="@{/reservations/new}" class="button">Nowa rezerwacja</a></p>
+<table>
+    <thead>
+    <tr>
+        <th>Pokój</th>
+        <th>Gość</th>
+        <th>Przyjazd</th>
+        <th>Wyjazd</th>
+        <th>Noce</th>
+        <th>Osoby</th>
+        <th>Cena</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="reservation : ${reservations}">
+        <td th:text="|${reservation.room.roomNumber} - ${reservation.room.name}|">101</td>
+        <td th:text="${reservation.guest.fullName}">Jan Kowalski</td>
+        <td th:text="${#temporals.format(reservation.checkIn, 'dd.MM.yyyy')}">01.01.2027</td>
+        <td th:text="${#temporals.format(reservation.checkOut, 'dd.MM.yyyy')}">03.01.2027</td>
+        <td th:text="${reservation.nights}">2</td>
+        <td th:text="${reservation.guestsCount}">1</td>
+        <td th:text="|${reservation.totalPrice} zł|">500 zł</td>
+        <td>
+            <form class="inline" method="post" th:action="@{/reservations/delete/{id}(id=${reservation.id})}">
+                <button type="submit" class="secondary">Anuluj</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(reservations)}">
+        <td colspan="8">Brak rezerwacji</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

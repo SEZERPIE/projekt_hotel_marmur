@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Gość | Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<h2 th:text="${guest.id == null} ? 'Nowy gość' : 'Edycja gościa'">Gość</h2>
+<form method="post" th:action="@{/guests/save}" th:object="${guest}">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Imię
+        <input type="text" th:field="*{firstName}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+
+    <label>Nazwisko
+        <input type="text" th:field="*{lastName}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+
+    <label>Email
+        <input type="email" th:field="*{email}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+    <label>Telefon
+        <input type="text" th:field="*{phone}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+
+    <p>
+        <button type="submit">Zapisz</button>
+        <a th:href="@{/guests}">Anuluj</a>
+    </p>
+</form>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Pokój | Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<h2 th:text="${room.id == null} ? 'Nowy pokój' : 'Edycja pokoju'">Pokój</h2>
+<form method="post" th:action="@{/rooms/save}" th:object="${room}">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Numer pokoju
+        <input type="text" th:field="*{roomNumber}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('roomNumber')}" th:errors="*{roomNumber}"></span>
+
+    <label>Nazwa
+        <input type="text" th:field="*{name}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+
+    <label>Liczba osób
+        <input type="number" min="1" max="10" th:field="*{capacity}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></span>
+
+    <label>Cena za noc (zł)
+        <input type="number" min="0.01" step="0.01" th:field="*{pricePerNight}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('pricePerNight')}" th:errors="*{pricePerNight}"></span>
+
+    <label>Opis
+        <textarea rows="3" cols="50" th:field="*{description}"></textarea>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+
+    <p>
+        <button type="submit">Zapisz</button>
+        <a th:href="@{/rooms}">Anuluj</a>
+    </p>
+</form>
+</body>
+</html>

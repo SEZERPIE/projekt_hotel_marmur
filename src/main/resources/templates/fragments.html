@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Fragmenty</title>
+</head>
+<body>
+<header th:fragment="header">
+    <h1><a th:href="@{/}">Hotel Marmur</a></h1>
+    <nav>
+        <a th:href="@{/rooms}">Pokoje</a> |
+        <a th:href="@{/guests}">Goście</a> |
+        <a th:href="@{/reservations}">Rezerwacje</a>
+    </nav>
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <hr/>
+</header>
+</body>
+</html>

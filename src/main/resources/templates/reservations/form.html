@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Nowa rezerwacja | Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<h2>Nowa rezerwacja</h2>
+<form method="post" th:action="@{/reservations/save}" th:object="${reservationForm}">
+
+    <label>Pokój
+        <select th:field="*{roomId}">
+            <option value="">-- wybierz pokój --</option>
+            <option th:each="room : ${rooms}"
+                    th:value="${room.id}"
+                    th:text="|${room.roomNumber} - ${room.name} (${room.capacity} os., ${room.pricePerNight} zł/noc)|">
+                Pokój
+            </option>
+        </select>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('roomId')}" th:errors="*{roomId}"></span>
+
+    <label>Gość
+        <select th:field="*{guestId}">
+            <option value="">-- wybierz gościa lub dodaj nowego poniżej --</option>
+            <option th:each="guest : ${guests}"
+                    th:value="${guest.id}"
+                    th:text="|${guest.fullName} (${guest.email})|">
+                Gość
+            </option>
+        </select>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('guestId')}" th:errors="*{guestId}"></span>
+
+    <details class="new-guest" th:open="${reservationForm.guestId == null and not #strings.isEmpty(reservationForm.newGuestEmail)}">
+        <summary>Nowy gość? Dodaj go tutaj</summary>
+        <p class="hint">Wypełnij, jeśli gościa nie ma jeszcze na liście. Zostanie zapisany razem z rezerwacją.</p>
+
+        <label>Imię
+            <input type="text" th:field="*{newGuestFirstName}"/>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('newGuestFirstName')}" th:errors="*{newGuestFirstName}"></span>
+
+        <label>Nazwisko
+            <input type="text" th:field="*{newGuestLastName}"/>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('newGuestLastName')}" th:errors="*{newGuestLastName}"></span>
+
+        <label>Email
+            <input type="email" th:field="*{newGuestEmail}"/>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('newGuestEmail')}" th:errors="*{newGuestEmail}"></span>
+
+        <label>Telefon
+            <input type="text" th:field="*{newGuestPhone}"/>
+        </label>
+        <span class="error" th:if="${#fields.hasErrors('newGuestPhone')}" th:errors="*{newGuestPhone}"></span>
+    </details>
+
+    <label>Przyjazd
+        <input type="date" th:field="*{checkIn}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('checkIn')}" th:errors="*{checkIn}"></span>
+
+    <label>Wyjazd
+        <input type="date" th:field="*{checkOut}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('checkOut')}" th:errors="*{checkOut}"></span>
+
+    <p id="availability" class="availability"></p>
+
+    <label>Liczba osób
+        <input type="number" min="1" th:field="*{guestsCount}"/>
+    </label>
+    <span class="error" th:if="${#fields.hasErrors('guestsCount')}" th:errors="*{guestsCount}"></span>
+
+    <p>
+        <button type="submit">Zarezerwuj</button>
+        <a th:href="@{/reservations}">Anuluj</a>
+    </p>
+</form>
+
+<script th:inline="javascript">
+    const occupied = /*[[${occupied}]]*/ {};
+</script>
+<script th:src="@{/reservation-form.js}"></script>
+</body>
+</html>

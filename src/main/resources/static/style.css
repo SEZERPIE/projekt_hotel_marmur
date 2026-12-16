@@ -1,0 +1,160 @@
+:root {
+    --accent: #7a5c3e;
+    --border: #e2ddd5;
+    --background: #faf8f5;
+    --muted: #6b6b6b;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #222;
+    background: var(--background);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--accent);
+}
+
+header h1 {
+    margin: 0 0 .25rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+}
+
+header h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav a {
+    margin-right: 1.25rem;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1rem 0 1.5rem;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+}
+
+th, td {
+    border-bottom: 1px solid var(--border);
+    padding: .55rem .7rem;
+    text-align: left;
+}
+
+th {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+tbody tr:hover td {
+    background: #f4f0ea;
+}
+
+label {
+    display: block;
+    margin-top: .9rem;
+    font-weight: 500;
+}
+
+input, select, textarea {
+    display: block;
+    margin-top: .25rem;
+    min-width: 20rem;
+    padding: .4rem .5rem;
+    font: inherit;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+}
+
+button, .button {
+    display: inline-block;
+    padding: .4rem .9rem;
+    font: inherit;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button.secondary {
+    color: #9b2c2c;
+    background: transparent;
+    border: 1px solid #dcbcbc;
+    padding: .2rem .6rem;
+    font-size: .9rem;
+}
+
+form.inline {
+    display: inline;
+    margin-left: .5rem;
+}
+
+.error {
+    color: #b00020;
+}
+
+.success {
+    color: #1b6e20;
+}
+
+p.error, p.success {
+    padding: .5rem .75rem;
+    border-radius: 4px;
+}
+
+p.error {
+    background: #fdecee;
+}
+
+p.success {
+    background: #e9f5ea;
+}
+
+.availability {
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.availability.error, .availability.success {
+    color: inherit;
+}
+
+.new-guest {
+    margin-top: 1rem;
+    padding: .5rem 1rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.new-guest summary {
+    cursor: pointer;
+    color: var(--accent);
+}
+
+.hint {
+    font-size: .9rem;
+    color: var(--muted);
+}

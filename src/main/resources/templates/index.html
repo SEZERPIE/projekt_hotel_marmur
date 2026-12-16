@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<p>System rezerwacji pokoi Hotelu Marmur.</p>
+<ul>
+    <li><a th:href="@{/rooms}">Pokoje</a>: <span th:text="${roomsCount}">0</span></li>
+    <li><a th:href="@{/guests}">Goście</a>: <span th:text="${guestsCount}">0</span></li>
+    <li><a th:href="@{/reservations}">Rezerwacje</a>: <span th:text="${reservationsCount}">0</span></li>
+</ul>
+<p><a class="button" th:href="@{/reservations/new}">Nowa rezerwacja</a></p>
+</body>
+</html>

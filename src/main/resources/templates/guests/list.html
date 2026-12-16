@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Goście | Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<h2>Goście</h2>
+<p><a th:href="@{/guests/new}" class="button">Dodaj gościa</a></p>
+<table>
+    <thead>
+    <tr>
+        <th>Imię i nazwisko</th>
+        <th>Email</th>
+        <th>Telefon</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="guest : ${guests}">
+        <td th:text="${guest.fullName}">Jan Kowalski</td>
+        <td th:text="${guest.email}">jan@merito.pl</td>
+        <td th:text="${guest.phone}">500 100 200</td>
+        <td>
+            <a th:href="@{/guests/edit/{id}(id=${guest.id})}">Edytuj</a>
+            <form class="inline" method="post" th:action="@{/guests/delete/{id}(id=${guest.id})}">
+                <button type="submit" class="secondary">Usuń</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(guests)}">
+        <td colspan="4">Brak gości</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

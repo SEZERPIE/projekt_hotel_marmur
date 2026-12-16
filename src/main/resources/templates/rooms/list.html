@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="utf-8"/>
+    <title>Pokoje | Hotel Marmur</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<h2>Pokoje</h2>
+<p><a th:href="@{/rooms/new}" class="button">Dodaj pokój</a></p>
+<table>
+    <thead>
+    <tr>
+        <th>Numer</th>
+        <th>Nazwa</th>
+        <th>Liczba osób</th>
+        <th>Cena za noc</th>
+        <th>Opis</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="room : ${rooms}">
+        <td th:text="${room.roomNumber}">101</td>
+        <td th:text="${room.name}">Nazwa</td>
+        <td th:text="${room.capacity}">2</td>
+        <td th:text="|${room.pricePerNight} zł|">250 zł</td>
+        <td th:text="${room.description}">Opis</td>
+        <td>
+            <a th:href="@{/rooms/edit/{id}(id=${room.id})}">Edytuj</a>
+            <form class="inline" method="post" th:action="@{/rooms/delete/{id}(id=${room.id})}">
+                <button type="submit" class="secondary">Usuń</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(rooms)}">
+        <td colspan="6">Brak pokoi</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
